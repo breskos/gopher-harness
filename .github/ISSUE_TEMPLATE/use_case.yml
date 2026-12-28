@@ -1,0 +1,37 @@
+name: Use case
+description: Share a pipeline you run or would like to run locally
+labels: [use case]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Real use cases decide what gets built first. Tell us what you want to do with your local models — no code needed.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should the pipeline achieve?
+      placeholder: Turn our weekly meeting recordings into minutes with action items.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and models
+      description: Which steps, models and backends are involved, roughly in order?
+      placeholder: ffmpeg → whisper large-v3 → qwen3:14b → JSON
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: Scripts, tools, cloud services — and what is painful about it.
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: Mac Studio M2 Ultra 64 GB / Linux with RTX 3090
+  - type: input
+    id: scale
+    attributes:
+      label: Scale
+      placeholder: about 200 files a week

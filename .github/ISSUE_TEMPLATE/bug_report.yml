@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest pipeline file, command or Go program that shows the problem. Remove API keys and private data.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and output
+      description: Relevant output of the harness, for example of `gopher-harness inspect`. Remove secrets.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: gopher-harness version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: backends
+    attributes:
+      label: Backends and versions
+      placeholder: Ollama 0.9.0 with qwen3:8b, whisper.cpp server 1.7
+  - type: input
+    id: platform
+    attributes:
+      label: OS, architecture and GPU
+      placeholder: Ubuntu 24.04, amd64, RTX 4090 24 GB
