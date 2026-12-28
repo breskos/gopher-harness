@@ -1,0 +1,50 @@
+name: Backend request
+description: Ask for support of a model backend or cloud provider
+labels: [backend]
+body:
+  - type: input
+    id: backend
+    attributes:
+      label: Backend
+      description: Name and link of the backend or provider.
+      placeholder: e.g. LM Studio, ComfyUI, Mistral API
+    validations:
+      required: true
+  - type: dropdown
+    id: capabilities
+    attributes:
+      label: Capabilities
+      description: What should the harness use it for?
+      multiple: true
+      options:
+        - Chat / text generation
+        - Vision (image input)
+        - Embeddings
+        - Speech to text
+        - Text to speech
+        - Image generation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: api
+    attributes:
+      label: API
+      options:
+        - OpenAI-compatible
+        - Own HTTP API
+        - Command-line tool
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Use case
+      description: What would you build with it?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to help implement or test this adapter.
